@@ -5,13 +5,15 @@ Based on AST analysis, here are the concrete next steps.
 ## Summary
 
 - **Files Present:** 40/40 (100.0%)
-- **Function parity:** 12/13 matched (target 67) — 92.3%
-- **Class/type parity:** 267/267 matched (target 283) — 100.0%
-- **Combined symbol parity:** 279/280 matched (target 350) — 99.6%
-- **Average inline-code cosine:** 0.04 (function body across 40 matched files)
+- **Function parity:** 12/15 matched (target 57) — 80.0%
+- **Class/type parity:** 267/267 matched (target 282) — 100.0%
+- **Combined symbol parity:** 279/282 matched (target 339) — 98.9%
+- **Average inline-code cosine:** 0.06 (function body across 40 matched files)
 - **Average documentation cosine:** 0.00 (doc text across 40 matched files)
-- **Cheat-zeroed Files:** 38
-- **Critical Issues:** 39 files with <0.60 function similarity
+- **Cheat-zeroed Files:** 37
+- **Critical Issues:** 38 files with <0.60 function similarity
+- **Needs Review:** 0 files with 0.60-0.84 function similarity
+- **Excellent:** 2 files with >=0.85 function similarity
 
 ## Priority 1: Fix Incomplete High-Dependency Files
 
@@ -32,9 +34,9 @@ Every matched file is listed below with function and type symbol parity.
 - **Target:** `base.Base [ZERO]`
 - **Similarity:** 0.00
 - **Dependents:** 0
-- **Priority Score:** 13910.0
-- **Functions:** 3/4 matched
-- **Missing functions:** `as_void_ptr`
+- **Priority Score:** 34110.0
+- **Functions:** 3/6 matched (target 4)
+- **Missing functions:** `as_void_ptr`, `as_void_ptr`, `from_void_ptr`
 - **Types:** 35/35 matched (target 42)
 - **Missing types:** _none_
 
@@ -230,9 +232,9 @@ Every matched file is listed below with function and type symbol parity.
 ### 19. user_notification
 
 - **Target:** `usernotification.UserNotification`
-- **Similarity:** 0.58
+- **Similarity:** 0.37
 - **Dependents:** 0
-- **Priority Score:** 604.2
+- **Priority Score:** 606.3
 - **Functions:** 3/3 matched (target 4)
 - **Missing functions:** _none_
 - **Types:** 3/3 matched
@@ -447,21 +449,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 3/3 matched
 - **Missing types:** _none_
 
-### 39. lib
-
-- **Target:** `corefoundationsys.Lib [ZERO] [PROVENANCE-FALLBACK]`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 10.0
-- **Functions:** 0/0 matched (target 10)
-- **Missing functions:** _none_
-- **Types:** 0/0 matched (target 2)
-- **Missing types:** _none_
-- **Provenance warning:** port-lint provenance header matched only by basename: `tests:tests/lib.rs` vs expected `lib.rs`
-- **Proposed provenance header:** `// port-lint: tests lib.rs` (current: `// port-lint: tests tests/lib.rs`)
-- **Lint issues:** 1
-
-### 40. preferences
+### 39. preferences
 
 - **Target:** `preferences.Preferences`
 - **Similarity:** 1.00
@@ -470,6 +458,17 @@ Every matched file is listed below with function and type symbol parity.
 - **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 0/0 matched
+- **Missing types:** _none_
+
+### 40. lib
+
+- **Target:** `corefoundationsys.Lib`
+- **Similarity:** 1.00
+- **Dependents:** 0
+- **Priority Score:** 0.0
+- **Functions:** 0/0 matched
+- **Missing functions:** _none_
+- **Types:** 0/0 matched (target 1)
 - **Missing types:** _none_
 
 ## Success Criteria
