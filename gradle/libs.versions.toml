@@ -37,7 +37,6 @@ rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.
 [bundles]
 core-foundation-sys-commonMain = [
   "kotlinx-coroutines-core",
-  "kotlinx-datetime",
   "collections-immutable",
 ]
 rust-lang-commonMain = [
