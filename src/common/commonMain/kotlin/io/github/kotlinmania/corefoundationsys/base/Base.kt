@@ -1,73 +1,62 @@
 // port-lint: source base.rs
 package io.github.kotlinmania.corefoundationsys.base
 
-/**
- * `Boolean` from CoreFoundation's `base.rs` (upstream `pub type Boolean = u8`).
- *
- * Apple's CoreFoundation defines `Boolean` as a one-byte unsigned value
- * where 0 means false and any non-zero value means true.
- */
-public typealias Boolean = UByte
-public typealias CFBoolean = UByte
-
-/** `UInt8` from CoreFoundation's `base.rs` (upstream `pub type UInt8 = c_uchar`). */
-public typealias UInt8 = UByte
-public typealias CFUInt8 = UByte
-
-/** `UInt16` from CoreFoundation's `base.rs` (upstream `pub type UInt16 = c_ushort`). */
-public typealias UInt16 = UShort
-public typealias CFUInt16 = UShort
-
-/** `SInt16` from CoreFoundation's `base.rs` (upstream `pub type SInt16 = c_short`). */
-public typealias SInt16 = Short
-public typealias CFSInt16 = Short
-
-/** `SInt32` from CoreFoundation's `base.rs` (upstream `pub type SInt32 = c_int`). */
-public typealias SInt32 = Int
-public typealias CFSInt32 = Int
-
-/** `UInt32` from CoreFoundation's `base.rs` (upstream `pub type UInt32 = c_uint`). */
-public typealias UInt32 = UInt
-public typealias CFUInt32 = UInt
+import io.github.kotlinmania.rustlang.core.cmp.Ordering
+import io.github.kotlinmania.rustlang.core.ffi.primitives.CInt
+import io.github.kotlinmania.rustlang.core.ffi.primitives.CShort
+import io.github.kotlinmania.rustlang.core.ffi.primitives.CUchar
+import io.github.kotlinmania.rustlang.core.ffi.primitives.CUint
+import io.github.kotlinmania.rustlang.core.ffi.primitives.CUshort
+import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
+import io.github.kotlinmania.rustlang.core.mem.TypeLayout
+import io.github.kotlinmania.rustlang.core.mem.constPtrFromRustCast
+import io.github.kotlinmania.rustlang.core.ptr.ConstPtr
+import io.github.kotlinmania.rustlang.core.ptr.MutPtr
+import io.github.kotlinmania.rustlang.core.ptr.writeBytes
 
 /**
- * `CFTypeID` from CoreFoundation's `base.rs` (upstream `pub type CFTypeID = usize`).
+ * One-byte unsigned CoreFoundation boolean value where 0 is false and non-zero is true.
  */
+public typealias Boolean = CUchar
+public typealias CFBoolean = CUchar
+
+public typealias UInt8 = CUchar
+public typealias CFUInt8 = CUchar
+
+public typealias UInt16 = CUshort
+public typealias CFUInt16 = CUshort
+
+public typealias SInt16 = CShort
+public typealias CFSInt16 = CShort
+
+public typealias SInt32 = CInt
+public typealias CFSInt32 = CInt
+
+public typealias UInt32 = CUint
+public typealias CFUInt32 = CUint
+
 public typealias CFTypeID = Long
 
-/** `CFOptionFlags` from CoreFoundation's `base.rs` (upstream `pub type CFOptionFlags = usize`). */
 public typealias CFOptionFlags = Long
 
-/** `CFHashCode` from CoreFoundation's `base.rs` (upstream `pub type CFHashCode = usize`). */
 public typealias CFHashCode = Long
 
-/**
- * `CFIndex` from CoreFoundation's `base.rs` (upstream `pub type CFIndex = isize`).
- */
 public typealias CFIndex = Int
 
-/** `Boolean` typealias matching upstream `pub type Boolean = u8`. */
 public typealias BooleanType = CFBoolean
 
-/** `mach_port_t` matching upstream `pub type mach_port_t = c_uint`. */
-public typealias mach_port_t = CFUInt32
+public typealias MachPortT = CFUInt32
 
-/** `OSStatus` matching upstream `pub type OSStatus = i32`. */
 public typealias OSStatus = Int
 
-/** `LangCode` matching upstream `pub type LangCode = SInt16`. */
 public typealias LangCode = CFSInt16
 
-/** `RegionCode` matching upstream `pub type RegionCode = SInt16`. */
 public typealias RegionCode = CFSInt16
 
-/** `UTF32Char` matching upstream `pub type UTF32Char = c_uint`. */
 public typealias UTF32Char = CFUInt32
 
-/** `UTF16Char` matching upstream `pub type UTF16Char = c_ushort`. */
 public typealias UTF16Char = CFUInt16
 
-/** `UTF8Char` matching upstream `pub type UTF8Char = c_uchar`. */
 public typealias UTF8Char = CFUInt8
 
 public typealias CFAllocatorRef = Any?
@@ -78,7 +67,7 @@ public typealias StringPtr = ByteArray?
 public typealias ConstStringPtr = ByteArray?
 
 /**
- * `CFComparisonResult` from CoreFoundation's `base.rs`.
+ * Ordering outcome returned by CoreFoundation comparison callbacks.
  */
 public enum class CFComparisonResult(
     public val value: CFIndex,
@@ -87,6 +76,13 @@ public enum class CFComparisonResult(
     EqualTo(0),
     GreaterThan(1),
     ;
+
+    public fun toOrdering(): Ordering =
+        when (this) {
+            LessThan -> Ordering.Less
+            EqualTo -> Ordering.Equal
+            GreaterThan -> Ordering.Greater
+        }
 
     public companion object {
         public fun from(value: CFIndex): CFComparisonResult =
@@ -97,27 +93,64 @@ public enum class CFComparisonResult(
                 else -> throw IllegalArgumentException("Unknown CFComparisonResult value: $value")
             }
 
+        public fun from(ordering: Ordering): CFComparisonResult =
+            when (ordering) {
+                Ordering.Less -> LessThan
+                Ordering.Equal -> EqualTo
+                Ordering.Greater -> GreaterThan
+            }
+
         public fun fromValue(value: CFIndex): CFComparisonResult = from(value)
     }
 }
 
+public fun fromOrdering(value: CFComparisonResult): Ordering = value.toOrdering()
+
 public typealias CFComparatorFunction = (val1: Any?, val2: Any?, context: Any?) -> CFComparisonResult
 
-/** Constant used to indicate failed searches (upstream `pub static kCFNotFound: CFIndex = -1`). */
+/** Constant used by CoreFoundation search functions to indicate a missing entry. */
 public const val kCFNotFound: CFIndex = -1
+public const val K_CF_NOT_FOUND: CFIndex = -1
 
 /**
- * `CFRange` from CoreFoundation's `base.rs` — a half-open interval
- * `[location, location + length)` into a CFString, CFArray, CFData, or
- * any other CoreFoundation collection.
+ * Half-open interval `[location, location + length)` into a CoreFoundation collection.
  */
 public data class CFRange(
     public val location: CFIndex,
     public val length: CFIndex,
 ) {
+    public fun clone(): CFRange = CFRange(location, length)
+
     public companion object {
-        /** Mirror of upstream `CFRange::init(location, length)`. */
         public fun init(location: CFIndex, length: CFIndex): CFRange = CFRange(location, length)
+
+        public fun typeLayout(): TypeLayout<CFRange> =
+            object : TypeLayout<CFRange> {
+                override val alignBytes: Long = 8L
+                override val sizeBytes: Long = 16L
+
+                override fun readNative(addr: Long): CFRange =
+                    CFRange(
+                        PrimitiveLayouts.I64.readNative(addr).toInt(),
+                        PrimitiveLayouts.I64.readNative(addr + 8L).toInt(),
+                    )
+
+                override fun writeNative(addr: Long, value: CFRange) {
+                    PrimitiveLayouts.I64.writeNative(addr, value.location.toLong())
+                    PrimitiveLayouts.I64.writeNative(addr + 8L, value.length.toLong())
+                }
+
+                override fun readBytes(buf: ByteArray, offset: Int): CFRange =
+                    CFRange(
+                        PrimitiveLayouts.I64.readBytes(buf, offset).toInt(),
+                        PrimitiveLayouts.I64.readBytes(buf, offset + 8).toInt(),
+                    )
+
+                override fun writeBytes(buf: ByteArray, offset: Int, value: CFRange) {
+                    PrimitiveLayouts.I64.writeBytes(buf, offset, value.location.toLong())
+                    PrimitiveLayouts.I64.writeBytes(buf, offset + 8, value.length.toLong())
+                }
+            }
     }
 }
 
@@ -142,7 +175,7 @@ public data class CFAllocatorContext(
 )
 
 /**
- * Trait for all types which are Core Foundation reference types.
+ * Contract for CoreFoundation reference handles.
  */
 public interface TCFTypeRef {
     public fun asVoidPtr(): Any?
@@ -151,3 +184,11 @@ public interface TCFTypeRef {
         public fun fromVoidPtr(ptr: Any?): Any? = ptr
     }
 }
+
+public fun ConstPtr.asVoidPtr(): ConstPtr = constPtrFromRustCast(this)
+
+public fun tCFTypeRefFromVoidPtrConstPtrT(ptr: ConstPtr): ConstPtr = ConstPtr(ptr.rawAddress, ptr.rawMeta)
+
+public fun MutPtr.asVoidPtr(): ConstPtr = constPtrFromRustCast(this).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }
+
+public fun tCFTypeRefFromVoidPtrMutPtrT(ptr: ConstPtr): MutPtr = MutPtr(ptr.rawAddress, ptr.rawMeta)

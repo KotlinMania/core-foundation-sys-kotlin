@@ -2,7 +2,6 @@
 package io.github.kotlinmania.corefoundationsys.characterset
 
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFCharacterSet
 public typealias CFCharacterSetRef = __CFCharacterSet
@@ -25,9 +24,3 @@ public const val kCFCharacterSetIllegal: CFCharacterSetPredefinedSet = 12
 public const val kCFCharacterSetCapitalizedLetter: CFCharacterSetPredefinedSet = 13
 public const val kCFCharacterSetSymbol: CFCharacterSetPredefinedSet = 14
 public const val kCFCharacterSetNewline: CFCharacterSetPredefinedSet = 15
-
-public object CFCharacterSet {
-    public const val TYPE_ID: CFTypeID = 25L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

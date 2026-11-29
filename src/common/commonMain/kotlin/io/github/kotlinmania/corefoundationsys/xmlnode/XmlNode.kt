@@ -3,7 +3,6 @@ package io.github.kotlinmania.corefoundationsys.xmlnode
 
 import io.github.kotlinmania.corefoundationsys.array.CFArrayRef
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 import io.github.kotlinmania.corefoundationsys.dictionary.CFDictionaryRef
 import io.github.kotlinmania.corefoundationsys.string.CFStringEncoding
 import io.github.kotlinmania.corefoundationsys.tree.CFTreeRef
@@ -94,9 +93,3 @@ public data class CFXMLEntityInfo(
 public data class CFXMLEntityReferenceInfo(
     public val entityType: CFXMLEntityTypeCode = 0,
 )
-
-public object CFXMLNode {
-    public const val TYPE_ID: CFTypeID = 58L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

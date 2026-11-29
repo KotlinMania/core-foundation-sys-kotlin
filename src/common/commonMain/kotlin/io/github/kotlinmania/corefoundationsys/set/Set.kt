@@ -4,7 +4,6 @@ package io.github.kotlinmania.corefoundationsys.set
 import io.github.kotlinmania.corefoundationsys.base.CFBoolean
 import io.github.kotlinmania.corefoundationsys.base.CFHashCode
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFSet
 public typealias CFSetRef = __CFSet
@@ -25,9 +24,3 @@ public data class CFSetCallBacks(
     public val equal: CFSetEqualCallBack? = null,
     public val hash: CFSetHashCallBack? = null,
 )
-
-public object CFSet {
-    public const val TYPE_ID: CFTypeID = 20L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

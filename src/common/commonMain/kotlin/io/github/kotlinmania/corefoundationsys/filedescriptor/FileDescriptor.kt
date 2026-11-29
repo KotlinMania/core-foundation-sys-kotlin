@@ -3,7 +3,6 @@ package io.github.kotlinmania.corefoundationsys.filedescriptor
 
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
 import io.github.kotlinmania.corefoundationsys.base.CFOptionFlags
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public typealias CFFileDescriptorNativeDescriptor = Int
 
@@ -22,9 +21,3 @@ public data class CFFileDescriptorContext(
     public val release: ((info: Any?) -> Unit)? = null,
     public val copyDescription: ((info: Any?) -> String?)? = null,
 )
-
-public object CFFileDescriptor {
-    public const val TYPE_ID: CFTypeID = 50L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

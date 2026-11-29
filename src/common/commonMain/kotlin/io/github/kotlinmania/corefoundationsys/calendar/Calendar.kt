@@ -2,7 +2,6 @@
 package io.github.kotlinmania.corefoundationsys.calendar
 
 import io.github.kotlinmania.corefoundationsys.base.CFOptionFlags
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFCalendar
 public typealias CFCalendarRef = __CFCalendar
@@ -25,9 +24,3 @@ public const val kCFCalendarUnitWeekOfYear: CFCalendarUnit = 1L shl 13
 public const val kCFCalendarUnitYearForWeekOfYear: CFCalendarUnit = 1L shl 14
 
 public const val kCFCalendarComponentsWrap: CFOptionFlags = 1L shl 0
-
-public object CFCalendar {
-    public const val TYPE_ID: CFTypeID = 24L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

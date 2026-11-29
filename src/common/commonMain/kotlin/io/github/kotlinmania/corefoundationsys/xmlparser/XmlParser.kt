@@ -3,7 +3,6 @@ package io.github.kotlinmania.corefoundationsys.xmlparser
 
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
 import io.github.kotlinmania.corefoundationsys.base.CFOptionFlags
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 import io.github.kotlinmania.corefoundationsys.data.CFDataRef
 import io.github.kotlinmania.corefoundationsys.xmlnode.CFXMLExternalID
 import io.github.kotlinmania.corefoundationsys.xmlnode.CFXMLNodeRef
@@ -69,14 +68,3 @@ public data class CFXMLParserContext(
     public val release: CFXMLParserReleaseCallBack? = null,
     public val copyDescription: CFXMLParserCopyDescriptionCallBack? = null,
 )
-
-public object CFXMLParser {
-    public const val TYPE_ID: CFTypeID = 59L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-
-    public const val TREE_ERROR_DESCRIPTION: String = "kCFXMLTreeErrorDescription"
-    public const val TREE_ERROR_LINE_NUMBER: String = "kCFXMLTreeErrorLineNumber"
-    public const val TREE_ERROR_LOCATION: String = "kCFXMLTreeErrorLocation"
-    public const val TREE_ERROR_STATUS_CODE: String = "kCFXMLTreeErrorStatusCode"
-}

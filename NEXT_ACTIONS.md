@@ -4,16 +4,16 @@ Based on AST analysis, here are the concrete next steps.
 
 ## Summary
 
-- **Files Present:** 40/40 (100.0%)
-- **Function parity:** 12/15 matched (target 57) — 80.0%
-- **Class/type parity:** 267/267 matched (target 282) — 100.0%
-- **Combined symbol parity:** 279/282 matched (target 339) — 98.9%
-- **Average inline-code cosine:** 0.06 (function body across 40 matched files)
-- **Average documentation cosine:** 0.00 (doc text across 40 matched files)
-- **Cheat-zeroed Files:** 37
-- **Critical Issues:** 38 files with <0.60 function similarity
+- **Files Present:** 39/40 (97.5%)
+- **Function parity:** 14/15 matched (target 26) — 93.3%
+- **Class/type parity:** 266/267 matched (target 278) — 99.6%
+- **Combined symbol parity:** 280/282 matched (target 304) — 99.3%
+- **Average inline-code cosine:** 0.91 (function body across 39 matched files)
+- **Average documentation cosine:** 0.00 (doc text across 39 matched files)
+- **Cheat-zeroed Files:** 0
+- **Critical Issues:** 5 files with <0.60 function similarity
 - **Needs Review:** 0 files with 0.60-0.84 function similarity
-- **Excellent:** 2 files with >=0.85 function similarity
+- **Excellent:** 34 files with >=0.85 function similarity
 
 ## Priority 1: Fix Incomplete High-Dependency Files
 
@@ -31,201 +31,201 @@ Every matched file is listed below with function and type symbol parity.
 
 ### 1. base
 
-- **Target:** `base.Base [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `base.Base`
+- **Similarity:** 0.20
 - **Dependents:** 0
-- **Priority Score:** 34110.0
-- **Functions:** 3/6 matched (target 4)
-- **Missing functions:** `as_void_ptr`, `as_void_ptr`, `from_void_ptr`
+- **Priority Score:** 14108.0
+- **Functions:** 5/6 matched (target 17)
+- **Missing functions:** `from_void_ptr`
 - **Types:** 35/35 matched (target 42)
 - **Missing types:** _none_
 
-### 2. xml_node
+### 2. uuid
 
-- **Target:** `xmlnode.XmlNode [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `uuid.Uuid`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 1610.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 10300.0
+- **Functions:** 0/0 matched
+- **Missing functions:** _none_
+- **Types:** 2/3 matched (target 2)
+- **Missing types:** `CFUUIDBytes`
+
+### 3. xml_node
+
+- **Target:** `xmlnode.XmlNode`
+- **Similarity:** 1.00
+- **Dependents:** 0
+- **Priority Score:** 1600.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 16/16 matched
 - **Missing types:** _none_
 
-### 3. runloop
+### 4. runloop
 
-- **Target:** `runloop.Runloop [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `runloop.Runloop`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 1510.0
-- **Functions:** 0/0 matched (target 4)
+- **Priority Score:** 1500.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 15/15 matched
 - **Missing types:** _none_
 
-### 4. xml_parser
+### 5. xml_parser
 
-- **Target:** `xmlparser.XmlParser [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `xmlparser.XmlParser`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 1410.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 1400.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 14/14 matched
 - **Missing types:** _none_
 
-### 5. stream
+### 6. stream
 
-- **Target:** `stream.Stream [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `stream.Stream`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 1210.0
-- **Functions:** 0/0 matched (target 2)
+- **Priority Score:** 1200.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 12/12 matched (target 13)
 - **Missing types:** _none_
 
-### 6. dictionary
+### 7. dictionary
 
-- **Target:** `dictionary.Dictionary [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `dictionary.Dictionary`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 1110.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 1100.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 11/11 matched
 - **Missing types:** _none_
 
-### 7. bag
-
-- **Target:** `bag.Bag [ZERO]`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 1010.0
-- **Functions:** 0/0 matched (target 1)
-- **Missing functions:** _none_
-- **Types:** 10/10 matched
-- **Missing types:** _none_
-
 ### 8. set
 
-- **Target:** `set.Set [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `set.Set`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 1010.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 1000.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 10/10 matched
 - **Missing types:** _none_
 
-### 9. array
+### 9. bag
 
-- **Target:** `array.Array [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `bag.Bag`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 910.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 1000.0
+- **Functions:** 0/0 matched
+- **Missing functions:** _none_
+- **Types:** 10/10 matched
+- **Missing types:** _none_
+
+### 10. array
+
+- **Target:** `array.Array`
+- **Similarity:** 1.00
+- **Dependents:** 0
+- **Priority Score:** 900.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 9/9 matched
 - **Missing types:** _none_
 
-### 10. url
+### 11. url
 
-- **Target:** `url.Urls [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `url.Urls`
+- **Similarity:** 0.12
 - **Dependents:** 0
-- **Priority Score:** 810.0
-- **Functions:** 1/1 matched (target 2)
+- **Priority Score:** 808.8
+- **Functions:** 1/1 matched
 - **Missing functions:** _none_
 - **Types:** 7/7 matched (target 8)
 - **Missing types:** _none_
 - **Tests:** 1/1 matched
 
-### 11. bundle
+### 12. bundle
 
-- **Target:** `bundle.Bundle [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `bundle.Bundle`
+- **Similarity:** 0.50
 - **Dependents:** 0
-- **Priority Score:** 810.0
-- **Functions:** 4/4 matched (target 5)
+- **Priority Score:** 805.0
+- **Functions:** 4/4 matched
 - **Missing functions:** _none_
 - **Types:** 4/4 matched
 - **Missing types:** _none_
 
-### 12. socket
+### 13. socket
 
-- **Target:** `socket.Socket [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `socket.Socket`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 810.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 800.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 8/8 matched
 - **Missing types:** _none_
 
-### 13. tree
+### 14. tree
 
-- **Target:** `tree.Tree [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `tree.Tree`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 710.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 700.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 7/7 matched
 - **Missing types:** _none_
 
-### 14. number_formatter
+### 15. number_formatter
 
-- **Target:** `numberformatter.NumberFormatter [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `numberformatter.NumberFormatter`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 710.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 700.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 7/7 matched
 - **Missing types:** _none_
 
-### 15. plugin
+### 16. plugin
 
-- **Target:** `plugin.PlugIn [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `plugin.PlugIn`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 710.0
-- **Functions:** 0/0 matched (target 2)
-- **Missing functions:** _none_
-- **Types:** 7/7 matched (target 8)
-- **Missing types:** _none_
-
-### 16. string
-
-- **Target:** `string.Strings [ZERO]`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 710.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 700.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 7/7 matched
 - **Missing types:** _none_
 
-### 17. locale
+### 17. string
 
-- **Target:** `locale.Locale [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `string.Strings`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 610.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 700.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
-- **Types:** 6/6 matched
+- **Types:** 7/7 matched
 - **Missing types:** _none_
 
 ### 18. number
 
-- **Target:** `number.Numbers [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `number.Numbers`
+- **Similarity:** 0.13
 - **Dependents:** 0
-- **Priority Score:** 610.0
-- **Functions:** 1/1 matched (target 3)
+- **Priority Score:** 608.7
+- **Functions:** 1/1 matched
 - **Missing functions:** _none_
-- **Types:** 5/5 matched (target 7)
+- **Types:** 5/5 matched (target 6)
 - **Missing types:** _none_
 - **Tests:** 1/1 matched
 
@@ -235,216 +235,216 @@ Every matched file is listed below with function and type symbol parity.
 - **Similarity:** 0.37
 - **Dependents:** 0
 - **Priority Score:** 606.3
-- **Functions:** 3/3 matched (target 4)
+- **Functions:** 3/3 matched
 - **Missing functions:** _none_
 - **Types:** 3/3 matched
 - **Missing types:** _none_
 
-### 20. date_formatter
+### 20. locale
 
-- **Target:** `dateformatter.DateFormatter [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `locale.Locale`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 510.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 600.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
-- **Types:** 5/5 matched
+- **Types:** 6/6 matched
 - **Missing types:** _none_
 
 ### 21. notification_center
 
-- **Target:** `notificationcenter.NotificationCenter [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `notificationcenter.NotificationCenter`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 510.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 500.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 5/5 matched
 - **Missing types:** _none_
 
-### 22. filedescriptor
+### 22. mach_port
 
-- **Target:** `filedescriptor.FileDescriptor [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `machport.MachPort`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 510.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 500.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 5/5 matched
 - **Missing types:** _none_
 
-### 23. mach_port
+### 23. binary_heap
 
-- **Target:** `machport.MachPort [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `binaryheap.BinaryHeap`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 510.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 500.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 5/5 matched
 - **Missing types:** _none_
 
-### 24. binary_heap
+### 24. messageport
 
-- **Target:** `binaryheap.BinaryHeap [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `messageport.MessagePort`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 510.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 500.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 5/5 matched
 - **Missing types:** _none_
 
-### 25. messageport
+### 25. date_formatter
 
-- **Target:** `messageport.MessagePort [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `dateformatter.DateFormatter`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 510.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 500.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 5/5 matched
 - **Missing types:** _none_
 
-### 26. date
+### 26. filedescriptor
 
-- **Target:** `date.Dates [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `filedescriptor.FileDescriptor`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 410.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 500.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
-- **Types:** 4/4 matched
+- **Types:** 5/5 matched
 - **Missing types:** _none_
 
 ### 27. bit_vector
 
-- **Target:** `bitvector.BitVector [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `bitvector.BitVector`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 410.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 400.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 4/4 matched
 - **Missing types:** _none_
 
-### 28. data
+### 28. characterset
 
-- **Target:** `data.Data [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `characterset.Characterset`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 410.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 400.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 4/4 matched
 - **Missing types:** _none_
 
 ### 29. url_enumerator
 
-- **Target:** `urlenumerator.UrlEnumerator [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `urlenumerator.UrlEnumerator`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 410.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 400.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 4/4 matched
 - **Missing types:** _none_
 
-### 30. characterset
+### 30. date
 
-- **Target:** `characterset.Characterset [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `date.Dates`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 410.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 400.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 4/4 matched
 - **Missing types:** _none_
 
-### 31. calendar
+### 31. data
 
-- **Target:** `calendar.Calendar [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `data.Data`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 310.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 400.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
-- **Types:** 3/3 matched
+- **Types:** 4/4 matched
 - **Missing types:** _none_
 
-### 32. file_security
+### 32. timezone
 
-- **Target:** `filesecurity.FileSecurity [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `timezone.Timezone`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 310.0
-- **Functions:** 0/0 matched (target 1)
-- **Missing functions:** _none_
-- **Types:** 3/3 matched
-- **Missing types:** _none_
-
-### 33. propertylist
-
-- **Target:** `propertylist.PropertyList [ZERO]`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 310.0
+- **Priority Score:** 300.0
 - **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 3/3 matched
 - **Missing types:** _none_
 
-### 34. timezone
+### 33. error
 
-- **Target:** `timezone.Timezone [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `error.Errors`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 310.0
-- **Functions:** 0/0 matched (target 1)
-- **Missing functions:** _none_
-- **Types:** 3/3 matched
-- **Missing types:** _none_
-
-### 35. error
-
-- **Target:** `error.Errors [ZERO]`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 310.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 300.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 3/3 matched (target 5)
 - **Missing types:** _none_
 
+### 34. propertylist
+
+- **Target:** `propertylist.PropertyList`
+- **Similarity:** 1.00
+- **Dependents:** 0
+- **Priority Score:** 300.0
+- **Functions:** 0/0 matched
+- **Missing functions:** _none_
+- **Types:** 3/3 matched
+- **Missing types:** _none_
+
+### 35. file_security
+
+- **Target:** `filesecurity.FileSecurity`
+- **Similarity:** 1.00
+- **Dependents:** 0
+- **Priority Score:** 300.0
+- **Functions:** 0/0 matched
+- **Missing functions:** _none_
+- **Types:** 3/3 matched
+- **Missing types:** _none_
+
 ### 36. string_tokenizer
 
-- **Target:** `stringtokenizer.StringTokenizer [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `stringtokenizer.StringTokenizer`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 310.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 300.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 3/3 matched
 - **Missing types:** _none_
 
-### 37. uuid
+### 37. attributed_string
 
-- **Target:** `uuid.Uuid [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `attributedstring.AttributedString`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 310.0
-- **Functions:** 0/0 matched (target 3)
+- **Priority Score:** 300.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 3/3 matched
 - **Missing types:** _none_
 
-### 38. attributed_string
+### 38. calendar
 
-- **Target:** `attributedstring.AttributedString [ZERO]`
-- **Similarity:** 0.00
+- **Target:** `calendar.Calendar`
+- **Similarity:** 1.00
 - **Dependents:** 0
-- **Priority Score:** 310.0
-- **Functions:** 0/0 matched (target 1)
+- **Priority Score:** 300.0
+- **Functions:** 0/0 matched
 - **Missing functions:** _none_
 - **Types:** 3/3 matched
 - **Missing types:** _none_
@@ -460,17 +460,6 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 0/0 matched
 - **Missing types:** _none_
 
-### 40. lib
-
-- **Target:** `corefoundationsys.Lib`
-- **Similarity:** 1.00
-- **Dependents:** 0
-- **Priority Score:** 0.0
-- **Functions:** 0/0 matched
-- **Missing functions:** _none_
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-
 ## Success Criteria
 
 For each file to be considered "complete":
@@ -479,4 +468,17 @@ For each file to be considered "complete":
 - All tests ported
 - Documentation ported
 - port-lint header present
+
+## Reexport / Wiring Modules
+
+These files match `reexport_modules` patterns in `.ast_distance_config.json`. They are filtered out of
+normal priority and missing-file ladders because they are wiring
+modules, not direct logic ports. Consult them for call-site routing;
+do not treat them as the next implementation target by default.
+
+### Missing
+
+| Source | Expected target | Deps | Source path | Expected path |
+|--------|-----------------|------|-------------|---------------|
+| `lib` | `Lib` | 0 | `lib.rs` | `Lib.kt` |
 

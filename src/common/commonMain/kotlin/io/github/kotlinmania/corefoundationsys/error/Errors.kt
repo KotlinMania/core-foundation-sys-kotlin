@@ -1,8 +1,6 @@
 // port-lint: source error.rs
 package io.github.kotlinmania.corefoundationsys.error
 
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
-
 public class __CFError
 public typealias CFErrorRef = __CFError
 public typealias CFErrorDomain = String
@@ -33,10 +31,4 @@ public object CFErrorUserInfoKey {
     public const val UnderlyingError: String = "NSUnderlyingError"
     public const val URL: String = "NSURL"
     public const val FilePath: String = "NSFilePath"
-}
-
-public object CFError {
-    public const val TYPE_ID: CFTypeID = 27L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
 }

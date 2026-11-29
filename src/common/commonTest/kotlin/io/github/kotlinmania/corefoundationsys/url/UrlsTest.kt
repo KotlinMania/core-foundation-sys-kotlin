@@ -6,7 +6,7 @@ import kotlin.test.assertEquals
 
 class UrlsTest {
     @Test
-    fun can_see_excluded_from_backup_key() {
+    fun canSeeExcludedFromBackupKey() {
         val key = kCFURLIsExcludedFromBackupKey
         assertEquals("NSURLIsExcludedFromBackupKey", key)
     }

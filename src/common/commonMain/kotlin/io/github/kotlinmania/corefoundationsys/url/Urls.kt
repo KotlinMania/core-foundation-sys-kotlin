@@ -3,13 +3,12 @@ package io.github.kotlinmania.corefoundationsys.url
 
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
 import io.github.kotlinmania.corefoundationsys.base.CFOptionFlags
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFURL
 public typealias CFURLRef = __CFURL
 
 /**
- * `CFURLPathStyle` from CoreFoundation's `url.rs` (upstream `pub type CFURLPathStyle = CFIndex`).
+ * `CFURLPathStyle`.
  */
 public typealias CFURLPathStyle = CFIndex
 
@@ -18,7 +17,7 @@ public const val kCFURLHFSPathStyle: CFURLPathStyle = 1
 public const val kCFURLWindowsPathStyle: CFURLPathStyle = 2
 
 /**
- * `CFURLBookmarkCreationOptions` from CoreFoundation's `url.rs` (upstream `pub type CFURLBookmarkCreationOptions = CFOptionFlags`).
+ * `CFURLBookmarkCreationOptions`.
  */
 public typealias CFURLBookmarkCreationOptions = CFOptionFlags
 
@@ -31,7 +30,7 @@ public const val kCFURLBookmarkCreationWithoutImplicitSecurityScope: CFURLBookma
 public const val kCFURLBookmarkCreationPreferFileIDResolutionMask: CFURLBookmarkCreationOptions = 1L shl 8
 
 /**
- * `CFURLBookmarkResolutionOptions` from CoreFoundation's `url.rs` (upstream `pub type CFURLBookmarkResolutionOptions = CFOptionFlags`).
+ * `CFURLBookmarkResolutionOptions`.
  */
 public typealias CFURLBookmarkResolutionOptions = CFOptionFlags
 
@@ -59,9 +58,3 @@ public const val kCFURLComponentQuery: CFIndex = 11
 public const val kCFURLComponentFragment: CFIndex = 12
 
 public const val kCFURLIsExcludedFromBackupKey: String = "NSURLIsExcludedFromBackupKey"
-
-public object CFURL {
-    public const val TYPE_ID: CFTypeID = 34L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

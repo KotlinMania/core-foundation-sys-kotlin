@@ -4,7 +4,6 @@ package io.github.kotlinmania.corefoundationsys.runloop
 import io.github.kotlinmania.corefoundationsys.base.CFHashCode
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
 import io.github.kotlinmania.corefoundationsys.base.CFOptionFlags
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFRunLoop
 public typealias CFRunLoopRef = __CFRunLoop
@@ -80,27 +79,3 @@ public typealias CFRunLoopTimerCallBack = (timer: CFRunLoopTimerRef?, info: Any?
 
 public const val kCFRunLoopDefaultMode: String = "kCFRunLoopDefaultMode"
 public const val kCFRunLoopCommonModes: String = "kCFRunLoopCommonModes"
-
-public object CFRunLoop {
-    public const val TYPE_ID: CFTypeID = 40L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}
-
-public object CFRunLoopSource {
-    public const val TYPE_ID: CFTypeID = 41L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}
-
-public object CFRunLoopObserver {
-    public const val TYPE_ID: CFTypeID = 42L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}
-
-public object CFRunLoopTimer {
-    public const val TYPE_ID: CFTypeID = 43L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

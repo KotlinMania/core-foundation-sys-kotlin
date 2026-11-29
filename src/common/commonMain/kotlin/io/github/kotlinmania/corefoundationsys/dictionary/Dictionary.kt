@@ -4,7 +4,6 @@ package io.github.kotlinmania.corefoundationsys.dictionary
 import io.github.kotlinmania.corefoundationsys.base.CFBoolean
 import io.github.kotlinmania.corefoundationsys.base.CFHashCode
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFDictionary
 public typealias CFDictionaryRef = __CFDictionary
@@ -33,9 +32,3 @@ public data class CFDictionaryValueCallBacks(
     public val copyDescription: CFDictionaryCopyDescriptionCallBack? = null,
     public val equal: CFDictionaryEqualCallBack? = null,
 )
-
-public object CFDictionary {
-    public const val TYPE_ID: CFTypeID = 19L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

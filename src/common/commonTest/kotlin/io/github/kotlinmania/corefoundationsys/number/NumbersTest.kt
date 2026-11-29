@@ -7,7 +7,7 @@ import kotlin.test.assertTrue
 
 class NumbersTest {
     @Test
-    fun match_for_type_id_should_be_backwards_compatible() {
+    fun matchForTypeIdShouldBeBackwardsCompatible() {
         val typeId = kCFNumberFloat32Type
         val matched =
             when (typeId) {

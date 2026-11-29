@@ -3,7 +3,6 @@ package io.github.kotlinmania.corefoundationsys.array
 
 import io.github.kotlinmania.corefoundationsys.base.CFBoolean
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFArray
 public typealias CFArrayRef = __CFArray
@@ -22,9 +21,3 @@ public data class CFArrayCallBacks(
     public val copyDescription: CFArrayCopyDescriptionCallBack? = null,
     public val equal: CFArrayEqualCallBack? = null,
 )
-
-public object CFArray {
-    public const val TYPE_ID: CFTypeID = 18L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

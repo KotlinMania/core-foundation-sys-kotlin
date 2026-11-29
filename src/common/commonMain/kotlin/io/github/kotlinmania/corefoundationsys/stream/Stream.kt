@@ -3,7 +3,6 @@ package io.github.kotlinmania.corefoundationsys.stream
 
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
 import io.github.kotlinmania.corefoundationsys.base.CFOptionFlags
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 import io.github.kotlinmania.corefoundationsys.base.SInt32
 
 public class __CFReadStream
@@ -81,16 +80,4 @@ public object CFStream {
 
     public const val ERROR_DOMAIN_SOCKS: Int = 100
     public const val ERROR_DOMAIN_SSL: Int = 101
-}
-
-public object CFReadStream {
-    public const val TYPE_ID: CFTypeID = 45L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}
-
-public object CFWriteStream {
-    public const val TYPE_ID: CFTypeID = 46L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
 }

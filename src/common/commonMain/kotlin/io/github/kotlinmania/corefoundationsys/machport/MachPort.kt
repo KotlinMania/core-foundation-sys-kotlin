@@ -2,7 +2,6 @@
 package io.github.kotlinmania.corefoundationsys.machport
 
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFMachPort
 public typealias CFMachPortRef = __CFMachPort
@@ -17,9 +16,3 @@ public data class CFMachPortContext(
     public val release: ((info: Any?) -> Unit)? = null,
     public val copyDescription: ((info: Any?) -> String?)? = null,
 )
-
-public object CFMachPort {
-    public const val TYPE_ID: CFTypeID = 39L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

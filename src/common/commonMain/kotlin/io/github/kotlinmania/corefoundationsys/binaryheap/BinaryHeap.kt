@@ -3,7 +3,6 @@ package io.github.kotlinmania.corefoundationsys.binaryheap
 
 import io.github.kotlinmania.corefoundationsys.base.CFComparisonResult
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFBinaryHeap
 public typealias CFBinaryHeapRef = __CFBinaryHeap
@@ -25,9 +24,3 @@ public data class CFBinaryHeapCallBacks(
 )
 
 public typealias CFBinaryHeapApplierFunction = (value: Any?, context: Any?) -> Unit
-
-public object CFBinaryHeap {
-    public const val TYPE_ID: CFTypeID = 22L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

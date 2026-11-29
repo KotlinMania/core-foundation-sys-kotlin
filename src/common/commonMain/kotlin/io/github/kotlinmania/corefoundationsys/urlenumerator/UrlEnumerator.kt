@@ -3,7 +3,6 @@ package io.github.kotlinmania.corefoundationsys.urlenumerator
 
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
 import io.github.kotlinmania.corefoundationsys.base.CFOptionFlags
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFURLEnumerator
 public typealias CFURLEnumeratorRef = __CFURLEnumerator
@@ -24,9 +23,3 @@ public const val kCFURLEnumeratorSuccess: CFURLEnumeratorOptions = 1L
 public const val kCFURLEnumeratorEnd: CFURLEnumeratorOptions = 2L
 public const val kCFURLEnumeratorError: CFURLEnumeratorOptions = 3L
 public const val kCFURLEnumeratorDirectoryPostOrderSuccess: CFURLEnumeratorOptions = 4L
-
-public object CFURLEnumerator {
-    public const val TYPE_ID: CFTypeID = 56L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

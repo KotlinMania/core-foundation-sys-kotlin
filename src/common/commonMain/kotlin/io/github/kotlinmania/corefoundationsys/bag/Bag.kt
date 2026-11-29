@@ -4,7 +4,6 @@ package io.github.kotlinmania.corefoundationsys.bag
 import io.github.kotlinmania.corefoundationsys.base.CFBoolean
 import io.github.kotlinmania.corefoundationsys.base.CFHashCode
 import io.github.kotlinmania.corefoundationsys.base.CFIndex
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFBag
 public typealias CFBagRef = __CFBag
@@ -25,9 +24,3 @@ public data class CFBagCallBacks(
     public val equal: CFBagEqualCallBack? = null,
     public val hash: CFBagHashCallBack? = null,
 )
-
-public object CFBag {
-    public const val TYPE_ID: CFTypeID = 21L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}

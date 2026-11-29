@@ -2,7 +2,6 @@
 package io.github.kotlinmania.corefoundationsys.stringtokenizer
 
 import io.github.kotlinmania.corefoundationsys.base.CFOptionFlags
-import io.github.kotlinmania.corefoundationsys.base.CFTypeID
 
 public class __CFStringTokenizer
 public typealias CFStringTokenizerRef = __CFStringTokenizer
@@ -24,9 +23,3 @@ public const val kCFStringTokenizerUnitLineBreak: CFOptionFlags = 3L
 public const val kCFStringTokenizerUnitWordBoundary: CFOptionFlags = 4L
 public const val kCFStringTokenizerAttributeLatinTranscription: CFOptionFlags = 1L shl 16
 public const val kCFStringTokenizerAttributeLanguage: CFOptionFlags = 1L shl 17
-
-public object CFStringTokenizer {
-    public const val TYPE_ID: CFTypeID = 55L
-
-    public fun getTypeID(): CFTypeID = TYPE_ID
-}
