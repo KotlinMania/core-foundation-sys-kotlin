@@ -1,0 +1,10 @@
+package io.github.kotlinmania.corefoundationsys.propertylist
+
+public const val kCFPropertyListOpenStepFormat: CFPropertyListFormat = K_CF_PROPERTY_LIST_OPEN_STEP_FORMAT
+public const val kCFPropertyListXMLFormat_v1_0: CFPropertyListFormat = K_CF_PROPERTY_LIST_XML_FORMAT_V1_0
+public const val kCFPropertyListBinaryFormat_v1_0: CFPropertyListFormat = K_CF_PROPERTY_LIST_BINARY_FORMAT_V1_0
+
+public const val kCFPropertyListImmutable: CFPropertyListMutabilityOptions = K_CF_PROPERTY_LIST_IMMUTABLE
+public const val kCFPropertyListMutableContainers: CFPropertyListMutabilityOptions = K_CF_PROPERTY_LIST_MUTABLE_CONTAINERS
+public const val kCFPropertyListMutableContainersAndLeaves: CFPropertyListMutabilityOptions =
+    K_CF_PROPERTY_LIST_MUTABLE_CONTAINERS_AND_LEAVES
